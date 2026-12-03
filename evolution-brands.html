@@ -1,0 +1,22 @@
+<section class="brands-shell" aria-labelledby="brands-title">
+  <div class="brand-heading">
+    <div><h2 id="brands-title">Ремонт и ТО по маркам и моделям</h2><p>Выберите марку — покажем популярные модели и быстрый переход к услугам, запчастям и записи.</p></div>
+    <input class="model-search" type="search" placeholder="⌕  Найти свою модель авто" aria-label="Найти модель автомобиля">
+  </div>
+  <div class="brand-tabs" role="tablist" aria-label="Марки автомобилей">
+    <button class="brand-tab is-active" role="tab" data-brand="Geely"><b>GEELY</b><span>Geely</span></button>
+    <button class="brand-tab" role="tab" data-brand="Zeekr"><b>ZEEKR</b><span>Zeekr</span></button>
+    <button class="brand-tab" role="tab" data-brand="Voyah"><b>VOYAH</b><span>Voyah</span></button>
+    <button class="brand-tab" role="tab" data-brand="Li Auto"><b>LI</b><span>Li Auto</span></button>
+    <button class="brand-tab" role="tab" data-brand="BYD"><b>BYD</b><span>BYD</span></button>
+  </div>
+  <div class="models-panel">
+    <aside class="brand-summary"><div class="brand-mark" id="brand-mark">GEELY</div><h3 id="brand-title">Сервис Geely</h3><p id="brand-description">Диагностика, ТО, ремонт и подбор запчастей по VIN для популярных моделей Geely.</p><a href="#service" id="brand-link">Всё о сервисе Geely&nbsp; →</a></aside>
+    <div class="models-grid" id="models-grid"></div>
+  </div>
+</section>
+<script>
+const brands={Geely:['EX2','Monjaro','EX5','Atlas Pro'],Zeekr:['001','X','007','009'],Voyah:['Free','Dream','Passion','Taishan'],'Li Auto':['L6','L7','L8','L9'],BYD:['Song Plus','Seagull','Han','Tang']};
+const grid=document.querySelector('#models-grid'),title=document.querySelector('#brand-title'),mark=document.querySelector('#brand-mark'),desc=document.querySelector('#brand-description'),link=document.querySelector('#brand-link');
+function showBrand(brand){mark.textContent=brand.toUpperCase();title.textContent='Сервис '+brand;desc.textContent='Диагностика, ТО, ремонт и подбор запчастей по VIN для популярных моделей '+brand+'.';link.textContent='Всё о сервисе '+brand+' →';grid.innerHTML=brands[brand].map(model=>`<article class="model-card" tabindex="0"><small>${brand}</small><h4>${model}</h4><span class="model-arrow">↗</span></article>`).join('');document.querySelectorAll('.brand-tab').forEach(x=>x.classList.toggle('is-active',x.dataset.brand===brand))}document.querySelectorAll('.brand-tab').forEach(button=>button.addEventListener('click',()=>showBrand(button.dataset.brand)));showBrand('Geely');
+</script>
