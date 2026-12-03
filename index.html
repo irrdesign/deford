@@ -3,78 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deford — кейсы</title>
+  <title>Deford — марки и модели</title>
   <style>
-    :root { --bg:#f3f3f1; --card:#fff; --ink:#121212; --muted:#6c6c6c; --accent:#ff4e18; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:var(--bg); }
-    .cases { max-width:1440px; margin:0 auto; padding:72px 24px 96px; }
-    .eyebrow { margin:0 0 12px; font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
-    h1 { margin:0; max-width:840px; font-size:clamp(40px,6vw,84px); line-height:.93; letter-spacing:-.07em; }
-    .head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:42px; }
-    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
-    .tab { border:0; border-radius:999px; padding:13px 17px; background:#dededb; cursor:pointer; font-weight:700; font-size:14px; }
-    .tab[aria-selected="true"] { background:var(--ink); color:#fff; }
-    .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:16px; }
-    .case { min-height:360px; border-radius:28px; padding:28px; overflow:hidden; position:relative; display:flex; flex-direction:column; justify-content:space-between; background:var(--card); }
-    .case.large { grid-column:span 7; min-height:480px; color:#fff; background:#1a1a1a; }
-    .case.small { grid-column:span 5; }
-    .case.third { grid-column:span 4; }
-    .case.wide { grid-column:span 8; background:#dce7df; }
-    .tag { display:inline-block; width:max-content; padding:8px 10px; border-radius:999px; background:#efefec; font-size:12px; font-weight:700; }
-    .large .tag { background:rgba(255,255,255,.14); }
-    h2 { max-width:610px; margin:18px 0 10px; font-size:clamp(28px,3vw,48px); line-height:.98; letter-spacing:-.055em; }
-    .case p { max-width:390px; margin:0; color:var(--muted); font-size:15px; line-height:1.35; }
-    .large p { color:#bebebe; }
-    .result { display:flex; gap:24px; flex-wrap:wrap; margin-top:20px; }
-    .metric b { display:block; font-size:29px; letter-spacing:-.06em; }
-    .metric span { color:var(--muted); font-size:12px; }
-    .large .metric span { color:#bcbcbc; }
-    .arrow { position:absolute; right:24px; top:24px; width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:var(--accent); color:#fff; text-decoration:none; font-size:25px; }
-    .visual { position:absolute; right:-18px; bottom:-16px; width:48%; height:68%; border-radius:28px 0 0 0; opacity:.95; background:linear-gradient(135deg,#3d3d3d,#050505); transform:rotate(-7deg); }
-    .visual::after { content:""; position:absolute; inset:18% 12%; border-radius:50%; border:28px solid #808080; box-shadow:0 0 0 12px #242424; }
-    .small .visual { background:linear-gradient(135deg,#ececec,#bdbdbd); }
-    .small .visual::after { border-color:#313131; }
-    .wide .visual { background:linear-gradient(135deg,#bdd4c4,#749580); }
-    .wide .visual::after { border-color:#15271b; }
-    [data-panel] { display:none; }
-    [data-panel].active { display:block; }
-    @media (max-width:760px) { .cases { padding:46px 16px 64px; } .head { align-items:start; flex-direction:column; } .grid { display:block; } .case { margin-bottom:12px; min-height:330px; border-radius:22px; } .case.large { min-height:430px; } .visual { width:55%; height:52%; } }
+    :root{--bg:#eef0f3;--paper:#fff;--ink:#121416;--muted:#696f76;--line:#dce0e5;--brand:#005b55;--brand-soft:#e3f0ed;--orange:#ff4b16}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)} button,input{font:inherit}
+    .wrap{max-width:1440px;margin:auto;padding:54px 40px 80px}.top{display:flex;gap:28px;justify-content:space-between;align-items:end;margin-bottom:34px}.eyebrow{margin:0 0 10px;color:var(--brand);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.top h1{margin:0;max-width:850px;font-size:clamp(38px,5vw,68px);letter-spacing:-.065em;line-height:.95}.top p{max-width:610px;margin:16px 0 0;color:var(--muted);font-size:16px;line-height:1.42}.variants{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.variant{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:11px 15px;font-size:14px;font-weight:700;cursor:pointer}.variant.active{background:var(--ink);border-color:var(--ink);color:#fff}.layout{display:none}.layout.active{display:block}.search{position:relative;width:min(100%,375px)}.search input{width:100%;padding:16px 18px 16px 46px;border:1px solid var(--line);border-radius:13px;outline:0;background:var(--paper);font-size:14px}.search:before{content:'⌕';position:absolute;left:17px;top:9px;font-size:27px;color:var(--muted);z-index:1}.brand-row{display:flex;gap:10px;overflow-x:auto;padding:2px 1px 16px;scrollbar-width:thin}.brand{flex:0 0 104px;min-height:94px;padding:12px 8px;border:1px solid transparent;border-radius:14px;background:var(--paper);cursor:pointer;text-align:center;color:#4d535a}.brand:hover,.brand.active{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}.logo{height:42px;display:grid;place-items:center;font-size:16px;font-weight:900;letter-spacing:-.06em;color:var(--ink)}.brand small{font-size:12px}.models{padding:28px 30px;border-radius:24px;background:var(--paper);display:grid;grid-template-columns:310px 1fr;gap:34px}.intro .mark{font-size:27px;font-weight:900;letter-spacing:-.08em}.intro h2{margin:25px 0 10px;font-size:30px;letter-spacing:-.055em}.intro p{margin:0;color:var(--muted);font-size:15px;line-height:1.42}.button{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:15px 18px;border-radius:9px;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:14px}.button i{font-style:normal;font-size:20px;line-height:10px}.model-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.model-card{min-height:108px;padding:17px;border:0;border-radius:12px;background:#eef0f3;text-align:left;cursor:pointer;transition:.2s}.model-card:hover{background:var(--brand-soft);transform:translateY(-2px)}.model-card small{display:block;color:var(--muted);font-size:12px}.model-card strong{display:flex;justify-content:space-between;align-items:center;margin-top:25px;font-size:24px;letter-spacing:-.05em}.go{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--brand);color:#fff;font-size:19px;font-weight:400}.note{margin:14px 2px 0;color:var(--muted);font-size:13px}
+    /* вариант 2 */.catalog{padding:28px;border-radius:24px;background:var(--paper)}.catalog-head{display:flex;gap:18px;justify-content:space-between;align-items:center;margin-bottom:24px}.catalog-head h2{margin:0;font-size:30px;letter-spacing:-.055em}.catalog-list{display:grid;gap:8px}.catalog-row{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:20px;padding:18px 20px;border:1px solid var(--line);border-radius:13px}.catalog-row .logo{justify-content:start}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:0;background:#eef0f3;border-radius:99px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer}.chip:hover{background:var(--brand-soft)}.catalog-row>a{color:var(--brand);font-size:14px;font-weight:800;text-decoration:none}
+    /* вариант 3 */.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{min-height:215px;padding:22px;border-radius:20px;background:var(--paper);position:relative;overflow:hidden}.tile:nth-child(1){background:var(--brand);color:#fff}.tile:nth-child(1) .tile-count{color:#c8dfda}.tile:nth-child(4){background:var(--orange);color:#fff}.tile .logo{justify-content:start;height:auto}.tile h3{margin:40px 0 8px;font-size:28px;letter-spacing:-.055em}.tile-count{margin:0;color:var(--muted);font-size:14px}.tile-arrow{position:absolute;right:18px;bottom:18px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-size:21px}.tile:nth-child(1) .tile-arrow,.tile:nth-child(4) .tile-arrow{background:#fff;color:var(--ink)}
+    @media(max-width:820px){.wrap{padding:36px 16px 54px}.top{display:block}.search{margin-top:22px;width:100%}.models{grid-template-columns:1fr;padding:22px;gap:25px}.model-grid{grid-template-columns:1fr}.catalog{padding:20px}.catalog-head{display:block}.catalog-head .search{margin-top:18px}.catalog-row{grid-template-columns:1fr;gap:13px}.tiles{grid-template-columns:repeat(2,1fr)}.tile{min-height:180px}.top h1{font-size:42px}}
   </style>
 </head>
 <body>
-  <main class="cases">
-    <div class="head">
-      <div><p class="eyebrow">Deford / проекты</p><h1>Кейсы, в которых важна каждая деталь</h1></div>
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" aria-selected="true" data-target="cars">По автомобилям</button>
-        <button class="tab" role="tab" aria-selected="false" data-target="parts">По категориям</button>
-      </div>
-    </div>
+  <main class="wrap">
+    <header class="top"><div><p class="eyebrow">Deford / сервис и запчасти</p><h1>Ремонт и ТО по маркам и моделям</h1><p>Варианты блока для сайта: клиент выбирает марку — и сразу видит модели, для которых доступен сервис, запчасти и подбор по VIN.</p></div><label class="search"><input type="search" placeholder="Найти свою модель авто" aria-label="Найти модель автомобиля"></label></header>
+    <nav class="variants" aria-label="Варианты отображения"><button class="variant active" data-view="showcase">01 — витрина с моделями</button><button class="variant" data-view="catalog">02 — каталог марок</button><button class="variant" data-view="tiles">03 — крупные плитки</button></nav>
 
-    <section data-panel="cars" class="active">
-      <div class="grid">
-        <article class="case large"><span class="tag">BMW X5 G05</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Вернули плавность и уверенность на дороге</h2><p>Комплексная замена элементов подвески и тормозной системы с подбором оригинальных аналогов.</p></div><div class="result"><div class="metric"><b>2 дня</b><span>срок работ</span></div><div class="metric"><b>18 позиций</b><span>в заказе</span></div><div class="metric"><b>1 год</b><span>гарантия</span></div></div><div class="visual"></div></article>
-        <article class="case small"><span class="tag">Toyota Camry XV70</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>ТО без лишних замен</h2><p>Собрали комплект расходников по VIN и сохранили бюджет клиента.</p></div><div class="result"><div class="metric"><b>−22%</b><span>к стоимости дилера</span></div></div><div class="visual"></div></article>
-        <article class="case third"><span class="tag">Audi Q7</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Тормоза для города и трассы</h2><p>Диски, колодки и датчики из одной совместимой линейки.</p></div></article>
-        <article class="case wide"><span class="tag">Mercedes-Benz E-class</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Запчасти в наличии — ремонт на следующий день</h2><p>Подобрали компоненты по каталогу, проверили применимость и передали в сервис.</p></div><div class="visual"></div></article>
+    <section class="layout active" id="showcase">
+      <div class="brand-row" aria-label="Марки автомобилей">
+        <button class="brand active"><span class="logo">GEELY</span><small>Geely</small></button><button class="brand"><span class="logo">BYD</span><small>BYD</small></button><button class="brand"><span class="logo">DEEPAL</span><small>Deepal</small></button><button class="brand"><span class="logo">DONGFENG</span><small>Dongfeng</small></button><button class="brand"><span class="logo">ZEEKR</span><small>Zeekr</small></button><button class="brand"><span class="logo">VOYAH</span><small>Voyah</small></button><button class="brand"><span class="logo">LIXIANG</span><small>Li Auto</small></button><button class="brand"><span class="logo">FAW</span><small>FAW</small></button><button class="brand"><span class="logo">CHANGAN</span><small>Changan</small></button><button class="brand"><span class="logo">AVATR</span><small>Avatr</small></button>
       </div>
+      <div class="models"><div class="intro"><div class="mark">GEELY</div><h2>Сервис Geely</h2><p>Обслуживаем популярные модели Geely: ТО, диагностика, ремонт, русификация. Запчасти подбираем по VIN.</p><a class="button" href="#">Всё о сервисе Geely <i>›</i></a></div><div class="model-grid"><button class="model-card"><small>Geely</small><strong>EX2 <span class="go">↗</span></strong></button><button class="model-card"><small>Geely</small><strong>Monjaro <span class="go">↗</span></strong></button><button class="model-card"><small>Geely</small><strong>EX5 <span class="go">↗</span></strong></button><button class="model-card"><small>Geely</small><strong>Atlas Pro <span class="go">↗</span></strong></button></div></div>
+      <p class="note">Сценарий: знакомая карточка бренда + быстрый вход в конкретную модель.</p>
     </section>
 
-    <section data-panel="parts">
-      <div class="grid">
-        <article class="case large"><span class="tag">Подвеска</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Комплект подвески без компромиссов по совместимости</h2><p>Собрали амортизаторы, опоры, рычаги и крепёж под одну конкретную конфигурацию автомобиля.</p></div><div class="result"><div class="metric"><b>26 деталей</b><span>в комплекте</span></div><div class="metric"><b>100%</b><span>проверка по VIN</span></div></div><div class="visual"></div></article>
-        <article class="case small"><span class="tag">Двигатель</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Капитальный ремонт без простоев</h2><p>Поршневая группа, прокладки и фильтры — одним заказом.</p></div><div class="result"><div class="metric"><b>24 ч</b><span>на подбор</span></div></div><div class="visual"></div></article>
-        <article class="case third"><span class="tag">Электрика</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Точная диагностика — нужная деталь с первого раза</h2><p>Датчики и модули с проверкой применимости.</p></div></article>
-        <article class="case wide"><span class="tag">Тормозная система</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Тормозной комплект под ваш стиль вождения</h2><p>Подберём решение для ежедневных поездок, трассы или повышенной нагрузки.</p></div><div class="visual"></div></article>
-      </div>
-    </section>
+    <section class="layout" id="catalog"><div class="catalog"><div class="catalog-head"><div><p class="eyebrow">Вариант 02</p><h2>Выберите марку и модель</h2></div><label class="search"><input type="search" placeholder="Поиск по марке или модели"></label></div><div class="catalog-list"><div class="catalog-row"><span class="logo">GEELY</span><div class="chips"><button class="chip">Monjaro</button><button class="chip">Atlas Pro</button><button class="chip">Coolray</button><button class="chip">EX5</button></div><a href="#">Все модели →</a></div><div class="catalog-row"><span class="logo">ZEEKR</span><div class="chips"><button class="chip">001</button><button class="chip">007</button><button class="chip">X</button><button class="chip">009</button></div><a href="#">Все модели →</a></div><div class="catalog-row"><span class="logo">VOYAH</span><div class="chips"><button class="chip">Free</button><button class="chip">Dream</button><button class="chip">Passion</button></div><a href="#">Все модели →</a></div><div class="catalog-row"><span class="logo">LIXIANG</span><div class="chips"><button class="chip">L6</button><button class="chip">L7</button><button class="chip">L8</button><button class="chip">L9</button></div><a href="#">Все модели →</a></div></div></div><p class="note">Сценарий: компактный каталог для большого количества марок и моделей.</p></section>
+
+    <section class="layout" id="tiles"><div class="tiles"><article class="tile"><span class="logo">GEELY</span><h3>Geely</h3><p class="tile-count">12 моделей в сервисе</p><span class="tile-arrow">↗</span></article><article class="tile"><span class="logo">ZEEKR</span><h3>Zeekr</h3><p class="tile-count">8 моделей в сервисе</p><span class="tile-arrow">↗</span></article><article class="tile"><span class="logo">VOYAH</span><h3>Voyah</h3><p class="tile-count">5 моделей в сервисе</p><span class="tile-arrow">↗</span></article><article class="tile"><span class="logo">LIXIANG</span><h3>Li Auto</h3><p class="tile-count">7 моделей в сервисе</p><span class="tile-arrow">↗</span></article><article class="tile"><span class="logo">BYD</span><h3>BYD</h3><p class="tile-count">16 моделей в сервисе</p><span class="tile-arrow">↗</span></article><article class="tile"><span class="logo">CHANGAN</span><h3>Changan</h3><p class="tile-count">10 моделей в сервисе</p><span class="tile-arrow">↗</span></article><article class="tile"><span class="logo">AVATR</span><h3>Avatr</h3><p class="tile-count">4 модели в сервисе</p><span class="tile-arrow">↗</span></article><article class="tile"><span class="logo">DEEPAL</span><h3>Deepal</h3><p class="tile-count">6 моделей в сервисе</p><span class="tile-arrow">↗</span></article></div><p class="note">Сценарий: визуальная навигация — удобно для первого экрана или короткого лендинга.</p></section>
   </main>
   <script>
-    document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(item => item.setAttribute('aria-selected', item === tab));
-      document.querySelectorAll('[data-panel]').forEach(panel => panel.classList.toggle('active', panel.dataset.panel === tab.dataset.target));
-    }));
+    document.querySelectorAll('.variant').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.variant').forEach(item=>item.classList.toggle('active',item===button));document.querySelectorAll('.layout').forEach(item=>item.classList.toggle('active',item.id===button.dataset.view))}));
+    document.querySelectorAll('.brand').forEach(brand=>brand.addEventListener('click',()=>{document.querySelectorAll('.brand').forEach(item=>item.classList.toggle('active',item===brand))}));
   </script>
 </body>
 </html>
