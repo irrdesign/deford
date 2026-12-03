@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deford — кейсы</title>
+  <style>
+    :root { --bg:#f3f3f1; --card:#fff; --ink:#121212; --muted:#6c6c6c; --accent:#ff4e18; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:var(--bg); }
+    .cases { max-width:1440px; margin:0 auto; padding:72px 24px 96px; }
+    .eyebrow { margin:0 0 12px; font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+    h1 { margin:0; max-width:840px; font-size:clamp(40px,6vw,84px); line-height:.93; letter-spacing:-.07em; }
+    .head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:42px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .tab { border:0; border-radius:999px; padding:13px 17px; background:#dededb; cursor:pointer; font-weight:700; font-size:14px; }
+    .tab[aria-selected="true"] { background:var(--ink); color:#fff; }
+    .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:16px; }
+    .case { min-height:360px; border-radius:28px; padding:28px; overflow:hidden; position:relative; display:flex; flex-direction:column; justify-content:space-between; background:var(--card); }
+    .case.large { grid-column:span 7; min-height:480px; color:#fff; background:#1a1a1a; }
+    .case.small { grid-column:span 5; }
+    .case.third { grid-column:span 4; }
+    .case.wide { grid-column:span 8; background:#dce7df; }
+    .tag { display:inline-block; width:max-content; padding:8px 10px; border-radius:999px; background:#efefec; font-size:12px; font-weight:700; }
+    .large .tag { background:rgba(255,255,255,.14); }
+    h2 { max-width:610px; margin:18px 0 10px; font-size:clamp(28px,3vw,48px); line-height:.98; letter-spacing:-.055em; }
+    .case p { max-width:390px; margin:0; color:var(--muted); font-size:15px; line-height:1.35; }
+    .large p { color:#bebebe; }
+    .result { display:flex; gap:24px; flex-wrap:wrap; margin-top:20px; }
+    .metric b { display:block; font-size:29px; letter-spacing:-.06em; }
+    .metric span { color:var(--muted); font-size:12px; }
+    .large .metric span { color:#bcbcbc; }
+    .arrow { position:absolute; right:24px; top:24px; width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:var(--accent); color:#fff; text-decoration:none; font-size:25px; }
+    .visual { position:absolute; right:-18px; bottom:-16px; width:48%; height:68%; border-radius:28px 0 0 0; opacity:.95; background:linear-gradient(135deg,#3d3d3d,#050505); transform:rotate(-7deg); }
+    .visual::after { content:""; position:absolute; inset:18% 12%; border-radius:50%; border:28px solid #808080; box-shadow:0 0 0 12px #242424; }
+    .small .visual { background:linear-gradient(135deg,#ececec,#bdbdbd); }
+    .small .visual::after { border-color:#313131; }
+    .wide .visual { background:linear-gradient(135deg,#bdd4c4,#749580); }
+    .wide .visual::after { border-color:#15271b; }
+    [data-panel] { display:none; }
+    [data-panel].active { display:block; }
+    @media (max-width:760px) { .cases { padding:46px 16px 64px; } .head { align-items:start; flex-direction:column; } .grid { display:block; } .case { margin-bottom:12px; min-height:330px; border-radius:22px; } .case.large { min-height:430px; } .visual { width:55%; height:52%; } }
+  </style>
+</head>
+<body>
+  <main class="cases">
+    <div class="head">
+      <div><p class="eyebrow">Deford / проекты</p><h1>Кейсы, в которых важна каждая деталь</h1></div>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-target="cars">По автомобилям</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="parts">По категориям</button>
+      </div>
+    </div>
+
+    <section data-panel="cars" class="active">
+      <div class="grid">
+        <article class="case large"><span class="tag">BMW X5 G05</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Вернули плавность и уверенность на дороге</h2><p>Комплексная замена элементов подвески и тормозной системы с подбором оригинальных аналогов.</p></div><div class="result"><div class="metric"><b>2 дня</b><span>срок работ</span></div><div class="metric"><b>18 позиций</b><span>в заказе</span></div><div class="metric"><b>1 год</b><span>гарантия</span></div></div><div class="visual"></div></article>
+        <article class="case small"><span class="tag">Toyota Camry XV70</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>ТО без лишних замен</h2><p>Собрали комплект расходников по VIN и сохранили бюджет клиента.</p></div><div class="result"><div class="metric"><b>−22%</b><span>к стоимости дилера</span></div></div><div class="visual"></div></article>
+        <article class="case third"><span class="tag">Audi Q7</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Тормоза для города и трассы</h2><p>Диски, колодки и датчики из одной совместимой линейки.</p></div></article>
+        <article class="case wide"><span class="tag">Mercedes-Benz E-class</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Запчасти в наличии — ремонт на следующий день</h2><p>Подобрали компоненты по каталогу, проверили применимость и передали в сервис.</p></div><div class="visual"></div></article>
+      </div>
+    </section>
+
+    <section data-panel="parts">
+      <div class="grid">
+        <article class="case large"><span class="tag">Подвеска</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Комплект подвески без компромиссов по совместимости</h2><p>Собрали амортизаторы, опоры, рычаги и крепёж под одну конкретную конфигурацию автомобиля.</p></div><div class="result"><div class="metric"><b>26 деталей</b><span>в комплекте</span></div><div class="metric"><b>100%</b><span>проверка по VIN</span></div></div><div class="visual"></div></article>
+        <article class="case small"><span class="tag">Двигатель</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Капитальный ремонт без простоев</h2><p>Поршневая группа, прокладки и фильтры — одним заказом.</p></div><div class="result"><div class="metric"><b>24 ч</b><span>на подбор</span></div></div><div class="visual"></div></article>
+        <article class="case third"><span class="tag">Электрика</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Точная диагностика — нужная деталь с первого раза</h2><p>Датчики и модули с проверкой применимости.</p></div></article>
+        <article class="case wide"><span class="tag">Тормозная система</span><a class="arrow" href="#" aria-label="Открыть кейс">↗</a><div><h2>Тормозной комплект под ваш стиль вождения</h2><p>Подберём решение для ежедневных поездок, трассы или повышенной нагрузки.</p></div><div class="visual"></div></article>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(item => item.setAttribute('aria-selected', item === tab));
+      document.querySelectorAll('[data-panel]').forEach(panel => panel.classList.toggle('active', panel.dataset.panel === tab.dataset.target));
+    }));
+  </script>
+</body>
+</html>
